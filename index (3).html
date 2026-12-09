@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pearl's Magical World 💜</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1a0b3b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--night:#1a0b3b;--deep:#3d1f7a;--violet:#8b5cf6;--lav:#c4b5fd;--lilac:#f3eeff;--pink:#f9a8d4;--glow:0 0 20px rgba(196,181,253,.9),0 0 46px rgba(139,92,246,.55);
+--fant:"Cinzel Decorative","Trebuchet MS",serif;--serif:"Cormorant Garamond",Georgia,serif;--ui:"Quicksand",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}
+body{font-family:var(--ui);color:#fff;min-height:100dvh;overflow-x:hidden;display:grid;place-items:center;
+ background:radial-gradient(ellipse at 15% 0,#5b2fb3 0,transparent 55%),radial-gradient(ellipse at 95% 25%,#a4449f 0,transparent 45%),radial-gradient(ellipse at 50% 110%,#6d3fd0 0,transparent 60%),var(--night);background-attachment:fixed;
+ padding:78px 14px max(150px,env(safe-area-inset-bottom))}
+#bg{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+#field{position:fixed;left:0;right:0;bottom:0;height:150px;pointer-events:none;z-index:1;filter:drop-shadow(0 0 8px #8b5cf6)}
+.st{position:absolute;bottom:0;width:3px;background:linear-gradient(#6b46c1,#1a0b3b);transform-origin:50% 100%;animation:sway 4s ease-in-out infinite;border-radius:3px}
+.st i{position:absolute;left:50%;top:-34px;width:12px;height:44px;translate:-50% 0;background:radial-gradient(circle,#c4b5fd 38%,transparent 42%) 0 0/6px 8px;border-radius:6px}
+@keyframes sway{50%{transform:rotate(5deg)}}
+main{position:relative;z-index:3;width:min(100%,560px)}
+.panel{position:relative;background:linear-gradient(160deg,rgba(255,255,255,.17),rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.3);border-radius:34px;padding:28px 20px 24px;text-align:center;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 30px 60px -20px rgba(8,0,35,.8),inset 0 1px 0 rgba(255,255,255,.4),0 0 0 6px rgba(139,92,246,.12)}
+.screen[hidden]{display:none}
+.screen{animation:enter .7s cubic-bezier(.2,.9,.3,1) both}
+@keyframes enter{from{opacity:0;transform:translateY(18px) scale(.97);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+h1,h2{font-family:var(--fant);line-height:1.2;text-shadow:0 0 22px rgba(196,181,253,.85)}
+h1{font-size:clamp(1.25rem,5.4vw,1.7rem);margin:10px 0 18px}
+h2{font-size:clamp(1.3rem,6vw,1.8rem);margin-bottom:8px}
+p{line-height:1.55}.sub{color:var(--lilac);font-weight:600;margin:8px auto 16px;max-width:38ch}
+.hint{color:var(--lilac);font-weight:600;font-size:.95rem;margin-bottom:12px}
+.btn{font:700 1.05rem var(--ui);color:#fff;border:0;border-radius:999px;cursor:pointer;padding:15px 30px;min-height:52px;background:linear-gradient(135deg,#9a6cff,#f06fb8);box-shadow:var(--glow);transition:transform .2s;-webkit-tap-highlight-color:transparent;touch-action:manipulation;animation:pulseb 2.4s ease-in-out infinite}
+@keyframes pulseb{50%{box-shadow:0 0 34px #c4b5fd,0 0 70px #8b5cf6}}
+.btn:hover{transform:translateY(-3px) scale(1.04)}.btn:active{transform:scale(.96)}.btn:disabled{opacity:.6;animation:none}
+.ghost{background:rgba(255,255,255,.14);box-shadow:none;border:1px solid rgba(255,255,255,.4);animation:none}.small{padding:10px 20px;min-height:44px;font-size:.92rem}
+.link{background:none;border:0;color:var(--lilac);font:600 .88rem var(--ui);text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:12px;min-height:44px;margin-top:8px}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+/* loading */
+#loading{position:fixed;inset:0;z-index:50;display:grid;place-content:center;gap:18px;text-align:center;background:radial-gradient(circle at 50% 40%,#4a1f9a,#12062b 70%);transition:opacity .8s}
+#loading.off{opacity:0;pointer-events:none}
+#loading .lf{width:110px;margin:auto;animation:spin 6s linear infinite;filter:drop-shadow(0 0 20px #c4b5fd)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.bar{width:min(70vw,280px);height:10px;border-radius:9px;background:rgba(255,255,255,.15);overflow:hidden;margin:auto}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#a78bfa,#f9a8d4);box-shadow:var(--glow);transition:width .3s}
+/* HUD */
+#hud{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:max(10px,env(safe-area-inset-top)) 14px 10px;background:linear-gradient(rgba(18,6,43,.85),transparent)}
+#hud[hidden]{display:none}
+.pill{display:flex;gap:14px;font-weight:700;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:8px 16px}
+.ibtn{width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.14);color:#fff;font-size:1.2rem;cursor:pointer;margin-left:6px}
+/* name */
+.name{font-family:var(--fant);font-size:clamp(2.6rem,14vw,4.2rem);line-height:1;display:flex;justify-content:center;gap:2px;flex-wrap:wrap;margin:8px 0 0}
+.name span{display:inline-block;opacity:0;background:linear-gradient(180deg,#fff,#c4b5fd 60%,#f9a8d4);-webkit-background-clip:text;background-clip:text;color:transparent;animation:letter .9s cubic-bezier(.2,1.6,.4,1) forwards,shimmer 3s ease-in-out 1.5s infinite;filter:drop-shadow(0 0 14px #a78bfa)}
+@keyframes letter{from{opacity:0;transform:translateY(40px) scale(.2) rotate(-30deg)}to{opacity:1;transform:none}}
+@keyframes shimmer{50%{filter:drop-shadow(0 0 26px #f9a8d4)}}
+.surname{font-family:var(--serif);font-style:italic;font-size:1.6rem;letter-spacing:.3em;color:var(--lav);margin-bottom:6px}
+.secret{background:none;border:0;color:#ffe08a;cursor:pointer;font-size:1.1rem;padding:10px;opacity:.65;animation:tw 2.5s infinite}
+@keyframes tw{50%{opacity:.2}}
+/* track */
+.track{display:flex;gap:8px;justify-content:center;margin:6px 0 14px}.track i{width:30px;height:7px;border-radius:5px;background:rgba(255,255,255,.2);transition:.4s}.track i.on{background:var(--pink);box-shadow:0 0 12px var(--pink)}.track i.now{background:#fff;box-shadow:var(--glow)}
+.lvl{font-family:var(--serif);font-style:italic;font-size:1.25rem;color:var(--lav)}
+.count,.row{font-weight:700;color:var(--pink);margin-top:10px}.row{display:flex;justify-content:space-around}
+/* L1 */
+.scene{position:relative;height:300px;border-radius:24px;overflow:hidden;background:linear-gradient(180deg,rgba(20,5,50,.55),rgba(80,40,160,.5))}
+.bush{position:absolute;width:96px;height:70px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#5b34b0,#2a1260);pointer-events:none;z-index:2;box-shadow:0 0 18px rgba(139,92,246,.5)}
+.hf{position:absolute;width:54px;height:54px;translate:-50% -50%;border:0;background:none;padding:0;cursor:pointer;z-index:1}
+.hf svg{width:100%;opacity:.22;transform:scale(.6);transition:.5s cubic-bezier(.2,1.6,.4,1);animation:tw 2s infinite}
+.hf.found svg{opacity:1;transform:scale(1.4);animation:none;filter:drop-shadow(0 0 14px #f9a8d4)}.hf.found{z-index:4}.hf.ping svg{opacity:1;animation:pulse 0.6s 3}
+@keyframes pulse{50%{transform:scale(1.3)}}
+/* L2 */
+.puz{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:min(100%,300px);aspect-ratio:1;margin:auto}
+.tile{border:1px solid rgba(255,255,255,.4);border-radius:18px;font:700 2rem var(--fant);color:#fff;cursor:pointer;background:linear-gradient(135deg,#7c4dff,#d36ad0);box-shadow:inset 0 2px 0 rgba(255,255,255,.4);transition:transform .15s}
+.tile.e{visibility:hidden}.puz.won .tile{box-shadow:var(--glow);animation:pulse .8s}
+/* L3 */
+.arena{position:relative;height:320px;border-radius:24px;overflow:hidden;background:linear-gradient(180deg,rgba(20,5,50,.5),rgba(139,92,246,.35))}
+.fh{position:absolute;top:-44px;font-size:2.2rem;border:0;background:none;cursor:pointer;padding:4px;animation:fall linear forwards;filter:drop-shadow(0 0 10px #f9a8d4)}
+@keyframes fall{to{transform:translateY(380px) rotate(25deg)}}
+.arena .ov[hidden]{display:none}
+.arena .ov{position:absolute;inset:0;display:grid;place-content:center;gap:10px;background:rgba(20,5,50,.6);font-weight:700}
+/* L4 */
+.chest{font-size:4rem;filter:drop-shadow(0 0 22px #c4b5fd);animation:hov 3s ease-in-out infinite}@keyframes hov{50%{transform:translateY(-8px)}}
+.gems{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:min(100%,280px);margin:12px auto}
+.gem{aspect-ratio:1.6;border-radius:20px;border:2px solid rgba(255,255,255,.5);cursor:pointer;opacity:.55;transition:.2s;background:var(--c)}
+.gem.lit{opacity:1;transform:scale(1.1);box-shadow:0 0 30px var(--c),0 0 60px var(--c)}
+/* L5 */
+.scratch{position:relative;height:190px;border-radius:22px;overflow:hidden;background:#fffaff;color:#3d1f7a;display:grid;place-items:center;padding:18px;font:italic 600 1.35rem/1.35 var(--serif);box-shadow:var(--glow)}
+.scratch canvas{position:absolute;inset:0;touch-action:none;transition:opacity 1s;cursor:crosshair}.scratch canvas.gone{opacity:0}
+/* clear */
+.bigstars{font-size:3rem;letter-spacing:6px;margin:10px 0}.bigstars span{display:inline-block;opacity:0;animation:letter .8s cubic-bezier(.2,1.6,.4,1) forwards;filter:drop-shadow(0 0 14px gold)}
+/* garden */
+.garden{position:relative;height:210px;border-radius:24px;overflow:hidden;background:linear-gradient(180deg,rgba(20,5,50,.35),rgba(120,60,200,.45));margin:10px 0}
+.gf{position:absolute;border:0;background:none;padding:0;translate:-50% -50%;cursor:pointer;animation:sway 4s ease-in-out infinite;filter:drop-shadow(0 0 12px #c4b5fd)}.gf svg{width:100%;display:block}.gf:active{scale:1.3}
+#moon{position:absolute;right:12px;top:8px;font-size:2rem;border:0;background:none;cursor:pointer;filter:drop-shadow(0 0 14px #fff)}
+#sb{position:fixed;z-index:6;top:30%;left:-60px;font-size:2.2rem;border:0;background:none;cursor:pointer;animation:cross 14s linear infinite;filter:drop-shadow(0 0 12px #f9a8d4)}
+@keyframes cross{to{left:110vw;top:55%}}
+.badges{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:8px 0}
+.bd{font-size:.68rem;font-weight:700;padding:8px 2px;border-radius:14px;background:rgba(255,255,255,.08);filter:grayscale(1);opacity:.45}.bd b{display:block;font-size:1.5rem}.bd.on{filter:none;opacity:1;background:rgba(255,255,255,.2);box-shadow:0 0 14px rgba(249,168,212,.6)}
+/* letter */
+.envelope{position:relative;width:min(80vw,260px);height:170px;margin:20px auto;border:0;background:#e4d6ff;border-radius:10px;cursor:pointer;box-shadow:var(--glow);animation:hov 3s ease-in-out infinite;display:block}
+.envelope .flap{position:absolute;left:0;top:0;width:100%;height:100px;background:#cdb8ff;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .9s;z-index:3}
+.envelope .fr{position:absolute;inset:0;background:linear-gradient(135deg,#d8c5ff,#bfa3f7);clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%);z-index:2;border-radius:10px}
+.envelope .seal{position:absolute;left:50%;top:84px;translate:-50% 0;font-size:2rem;z-index:4;transition:opacity .4s}
+.envelope.open{animation:none;transform:translateY(10px)}.envelope.open .flap{transform:rotateX(180deg);z-index:1}.envelope.open .seal{opacity:0}
+.paper{background:#fffaff;color:#3d1f7a;border-radius:20px;padding:26px 20px;text-align:left;box-shadow:var(--glow);position:relative;margin-bottom:16px}
+.paper::before{content:"";position:absolute;inset:8px;border:1px dashed #cdb8ff;border-radius:14px;pointer-events:none}
+.paper .to{font:700 1.6rem var(--serif);color:var(--deep);margin-bottom:6px}.paper p{margin:10px 0;font:600 1.18rem/1.5 var(--serif);opacity:0;animation:enter 1s ease forwards}
+.paper .sg{text-align:right;font-style:italic;color:var(--violet)}
+/* final */
+.orbit{position:absolute;font-size:1.4rem;animation:hov 3s ease-in-out infinite;filter:drop-shadow(0 0 10px #f9a8d4)}
+.fbig{width:130px;margin:0 auto 6px;animation:spin 30s linear infinite;filter:drop-shadow(0 0 22px #f9a8d4);cursor:pointer}
+.q{font-family:var(--serif);font-size:1.7rem;line-height:1.2;margin:14px 0 8px;text-shadow:0 0 18px #c4b5fd}
+.opts{display:grid;gap:10px;margin:14px 0}.opt{position:relative}.opt input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}
+.opt span{display:block;padding:15px;border-radius:18px;font-weight:700;background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.3);transition:.25s}
+.opt input:checked+span{background:linear-gradient(135deg,#9a6cff,#f06fb8);border-color:#fff;box-shadow:var(--glow);transform:scale(1.03)}.opt input:focus-visible+span{outline:3px solid #fff;outline-offset:3px}
+textarea{width:100%;min-height:84px;border-radius:18px;border:2px solid rgba(255,255,255,.3);background:rgba(255,255,255,.12);color:#fff;font:600 1rem var(--ui);padding:13px 15px;resize:vertical}textarea::placeholder{color:rgba(255,255,255,.65)}
+.lab{display:block;text-align:left;font-weight:700;margin:12px 0 6px}
+.status{margin-top:14px;padding:12px;border-radius:14px;font-weight:700;font-size:.95rem;background:rgba(255,200,150,.22)}.status[hidden]{display:none}
+#toast{position:fixed;top:72px;left:50%;translate:-50% -20px;z-index:60;background:rgba(40,15,90,.92);border:1px solid var(--pink);border-radius:999px;padding:10px 20px;font-weight:700;opacity:0;transition:.4s;box-shadow:var(--glow);max-width:92vw;text-align:center;pointer-events:none}#toast.on{opacity:1;translate:-50% 0}
+.spark{position:fixed;pointer-events:none;z-index:99;animation:sp .9s ease-out forwards}@keyframes sp{to{transform:translate(var(--x),var(--y)) scale(.2);opacity:0}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div id="field" aria-hidden="true"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<div id="loading" role="status"><div class="lf" id="lf"></div><h2>Planting the enchanted garden...</h2><div class="bar"><i id="bar"></i></div><p id="lmsg" class="sub">Waking the butterflies</p></div>
+
+<header id="hud" hidden>
+  <div class="pill"><span>💜 <b id="score">0</b></span><span>⭐ <b id="stars">0</b>/15</span></div>
+  <div><button class="ibtn" id="mute" type="button" aria-pressed="false" aria-label="Mute music">🔊</button><button class="ibtn" id="rst" type="button" aria-label="Restart the game">↻</button></div>
+</header>
+
+<main><div class="panel">
+  <section class="screen" id="welcome" hidden>
+    <button class="secret" id="s1" type="button" aria-label="A tiny glowing star">✦</button>
+    <div class="name" id="name" aria-label="Pearl"></div>
+    <p class="surname">TAMPOY</p>
+    <h1>Welcome to Pearl's Magical World 💜</h1>
+    <p class="sub">A garden of glowing flowers, butterflies and secrets has been waiting for you. Five little adventures lie ahead.</p>
+    <button class="btn" id="start" type="button">✨ START ADVENTURE ✨</button>
+  </section>
+
+  <section class="screen" id="play" hidden>
+    <p class="lvl" id="lvlname"></p><div class="track" id="track"></div>
+    <div id="stage"></div>
+    <button class="link" id="skip" type="button">Skip this level ➜</button>
+  </section>
+
+  <section class="screen" id="clear" hidden>
+    <h2 id="clT">Level Complete!</h2><div class="bigstars" id="clS" aria-hidden="true"></div><p class="sub" id="clP"></p>
+    <button class="btn" id="clN" type="button">Next ➜</button>
+  </section>
+
+  <section class="screen" id="garden" hidden>
+    <h2>The Secret Garden 🦋</h2>
+    <p class="sub">You did it, Pearl! Touch the glowing flowers. Three secrets are hiding in this world: <b id="scr">0</b>/3 found.</p>
+    <div class="garden" id="gd"><button id="moon" type="button" aria-label="Glowing moon">🌙</button></div>
+    <div class="badges" id="badges"></div>
+    <button class="btn" id="toLetter" type="button">💌 Open the envelope</button>
+  </section>
+
+  <section class="screen" id="letter" hidden>
+    <div id="envBox"><p class="sub">A letter has appeared for you...</p>
+      <button class="envelope" id="env" type="button" aria-label="Open the envelope"><span class="flap"></span><span class="fr"></span><span class="seal">💜</span></button><p class="hint">Tap the envelope</p></div>
+    <div id="paperBox" hidden><div class="paper" id="paper"></div><button class="btn" id="toFinal" type="button" hidden>Continue 💜</button></div>
+  </section>
+
+  <section class="screen" id="final" hidden>
+    <div id="fa"><h2>Pearl, you made it to the end!</h2><p class="sub">But there's one last surprise...</p><button class="btn" id="reveal" type="button">Reveal the surprise 🪻</button></div>
+    <div id="fb" hidden></div>
+  </section>
+
+  <section class="screen" id="done" hidden>
+    <div class="fbig" id="dflower" aria-hidden="true"></div>
+    <h2 id="doneT" tabindex="-1">Thank you, Pearl</h2><p class="sub" id="doneP"></p>
+    <div class="badges" id="badges2"></div>
+    <p class="count">Final score: <span id="fscore"></span> 💜</p><br>
+    <button class="btn ghost" id="again" type="button">Play again ↻</button>
+  </section>
+</div></main>
+<button id="sb" type="button" aria-label="A glowing butterfly" hidden>🦋</button>
+
+<script>
+/* ========= EASY-EDIT SETTINGS ========= */
+const ENDPOINT = "https://formspree.io/f/mkjbglnn";  // Formspree form for the final answer
+const FROM = "Your secret admirer";                   // Replace with your name to sign the letter
+const LETTER = [
+  "I built this whole little world for one reason: I wanted to see you smile.",
+  "There is something about you that makes ordinary days feel softer, like walking through a garden at dusk where everything glows. I'm so happy that I get to know you.",
+  "You don't have to say anything big. I only wanted you to know that you are appreciated, and that you deserve a world as lovely as you are."
+];
+const BADGES = {first:["🌸","First Bloom"],l0:["🌿","Garden Seeker"],l1:["🧩","Puzzle Master"],l2:["💜","Heart Catcher"],l3:["🔮","Gem Whisperer"],l4:["💌","Secret Reader"],sec:["✨","Secret Keeper"],end:["👑","Garden Queen"]};
+
+const $=id=>document.getElementById(id), reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const flower=(a="#f5d0fe",b="#8b5cf6",c="#fde68a",id=Math.random().toString(36).slice(2,8))=>{let p="";for(let i=0;i<8;i++)p+=`<ellipse cx="50" cy="26" rx="11" ry="22" fill="url(#g${id})" transform="rotate(${i*45} 50 50)"/>`;return `<svg viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="g${id}" cx="50%" cy="20%"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></radialGradient></defs>${p}<circle cx="50" cy="50" r="9" fill="${c}"/></svg>`};
+const PAL=[["#f5d0fe","#8b5cf6"],["#fbcfe8","#d946ef"],["#e9d5ff","#a78bfa"],["#fce7f3","#ec4899"]];
+const rf=i=>flower(...PAL[i%4]);
+
+/* ---------- state ---------- */
+let score=0,stars=0,cur=0,badges=new Set(),secrets=new Set(),timers=[];
+const tick=(fn,ms)=>{const t=setInterval(fn,ms);timers.push(t);return t};
+const clearTimers=()=>{timers.forEach(clearInterval);timers=[]};
+function hud(){$("score").textContent=score;$("stars").textContent=stars}
+function addScore(n){score=Math.max(0,score+n);hud()}
+let tt;function toast(t){const e=$("toast");e.textContent=t;e.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>e.classList.remove("on"),2600)}
+function badge(k){if(badges.has(k))return;badges.add(k);toast(`${BADGES[k][0]} Achievement: ${BADGES[k][1]}!`);sfx(1318)}
+function renderBadges(id){$(id).innerHTML=Object.entries(BADGES).map(([k,[i,n]])=>`<div class="bd ${badges.has(k)?"on":""}"><b>${i}</b>${n}</div>`).join("")}
+const SCREENS=["welcome","play","clear","garden","letter","final","done"];
+function show(id,focus){SCREENS.forEach(s=>$(s).hidden=s!==id);$("sb").hidden=id!=="garden";scrollTo({top:0});if(focus)$(focus).focus({preventScroll:true})}
+function burst(x,y,set=["✨","💜","🌸"],n=8){if(reduce)return;for(let i=0;i<n;i++){const s=document.createElement("span");s.className="spark";s.textContent=set[i%set.length];s.style.cssText=`left:${x}px;top:${y}px;font-size:${14+Math.random()*12}px`;const a=Math.random()*6.28,d=30+Math.random()*60;s.style.setProperty("--x",Math.cos(a)*d+"px");s.style.setProperty("--y",Math.sin(a)*d+"px");document.body.appendChild(s);setTimeout(()=>s.remove(),950)}}
+addEventListener("pointerdown",e=>burst(e.clientX,e.clientY,["✨","💜"],4));
+const at=e=>{const r=e.currentTarget.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]};
+
+/* ---------- music (generated live, no files) ---------- */
+let ac,bus,master,muted=false,mi=0;
+const CH=[[146.83,185,220,277.18],[123.47,146.83,185,220],[98,123.47,146.83,185],[110,164.81,220,277.18]],PEN=[587.33,659.25,739.99,880,987.77,1174.66,1318.5];
+function tone(f,t,d,type,v){const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+Math.min(1.4,d*.3));g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(bus);o.start(t);o.stop(t+d+.1)}
+function chord(){const c=CH[mi++%4],t=ac.currentTime;c.forEach(f=>tone(f,t,6.5,"triangle",.06));tone(c[0]/2,t,6.5,"sine",.08)}
+function bell(){if(Math.random()<.65)tone(PEN[Math.random()*7|0],ac.currentTime,2.4,"sine",.05)}
+function sfx(f,v=.12){if(ac&&!muted)tone(f,ac.currentTime,.7,"sine",v)}
+function startMusic(){if(ac){ac.resume();return}try{ac=new(window.AudioContext||window.webkitAudioContext)()}catch(e){return}
+ master=ac.createGain();master.gain.value=muted?0:.55;master.connect(ac.destination);bus=ac.createGain();bus.connect(master);
+ const d=ac.createDelay(1),fb=ac.createGain(),lp=ac.createBiquadFilter();d.delayTime.value=.42;fb.gain.value=.38;lp.type="lowpass";lp.frequency.value=2200;
+ bus.connect(d);d.connect(lp);lp.connect(fb);fb.connect(d);lp.connect(master);chord();setInterval(chord,6000);setInterval(bell,1300)}
+$("mute").onclick=()=>{muted=!muted;$("mute").textContent=muted?"🔇":"🔊";$("mute").setAttribute("aria-pressed",muted);$("mute").setAttribute("aria-label",muted?"Unmute music":"Mute music");if(master)master.gain.setTargetAtTime(muted?0:.55,ac.currentTime,.1)};
+document.addEventListener("visibilitychange",()=>{if(!ac)return;document.hidden?ac.suspend():ac.resume()});
+
+/* ---------- animated background: stars, petals, butterflies ---------- */
+(()=>{const cv=$("bg"),x=cv.getContext("2d");let W,H,D;const rnd=(a,b)=>a+Math.random()*(b-a);
+ const size=()=>{D=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*D;cv.height=H*D;x.setTransform(D,0,0,D,0,0)};size();addEventListener("resize",size);
+ const S=[...Array(80)].map(()=>({x:Math.random(),y:Math.random(),r:rnd(.5,1.8),p:rnd(0,6)}));
+ const P=[...Array(innerWidth<600?14:24)].map(()=>({x:rnd(0,1),y:rnd(0,1),s:rnd(5,10),vy:rnd(.3,.9),r:rnd(0,6),p:rnd(0,6)}));
+ const B=[...Array(innerWidth<600?5:8)].map(()=>({x:rnd(0,innerWidth),y:rnd(0,innerHeight),a:rnd(0,6.28),sp:rnd(.5,1.1),h:[285,310,265,330][Math.random()*4|0],z:rnd(.7,1.3),t:rnd(0,9)}));
+ function wing(s,h){x.beginPath();x.ellipse(s*9,-7,10,13,s*.5,0,6.29);x.ellipse(s*7,8,7,9,-s*.4,0,6.29);x.fill()}
+ function draw(t){x.clearRect(0,0,W,H);
+  S.forEach(s=>{x.globalAlpha=.4+.6*Math.abs(Math.sin(t/1200+s.p));x.fillStyle="#fff";x.beginPath();x.arc(s.x*W,s.y*H,s.r,0,6.29);x.fill()});x.globalAlpha=1;if(reduce)return;
+  P.forEach(p=>{p.y+=p.vy/H*1.4;p.x+=Math.sin(t/900+p.p)*.0004;p.r+=.01;if(p.y>1.05){p.y=-.05;p.x=Math.random()}
+   x.save();x.translate(p.x*W,p.y*H);x.rotate(p.r);x.fillStyle="rgba(249,168,212,.75)";x.beginPath();x.ellipse(0,0,p.s,p.s/2,0,0,6.29);x.fill();x.restore()});
+  B.forEach(b=>{b.t+=.016;b.a+=Math.sin(b.t*.7+b.h)*.03;b.x+=Math.cos(b.a)*b.sp;b.y+=Math.sin(b.a)*b.sp*.7;
+   if(b.x<-40)b.x=W+30;if(b.x>W+40)b.x=-30;if(b.y<-40)b.y=H+30;if(b.y>H+40)b.y=-30;
+   const f=.25+.75*Math.abs(Math.sin(b.t*9));x.save();x.translate(b.x,b.y);x.rotate(b.a+1.57);x.scale(b.z,b.z);
+   x.shadowColor=`hsl(${b.h},100%,70%)`;x.shadowBlur=16;x.fillStyle=`hsla(${b.h},90%,72%,.9)`;
+   x.save();x.scale(f,1);wing(1);wing(-1);x.restore();x.shadowBlur=0;x.fillStyle="#2a1260";x.fillRect(-1.5,-10,3,22);x.restore()})}
+ const loop=t=>{draw(t);if(!reduce)requestAnimationFrame(loop)};requestAnimationFrame(loop)})();
+
+/* lavender field */
+(()=>{let h="";for(let i=0;i<46;i++){const ht=50+Math.random()*90;h+=`<div class="st" style="left:${i*2.2+Math.random()*1.5}%;height:${ht}px;animation-delay:${-Math.random()*4}s"><i></i></div>`}$("field").innerHTML=h})();
+
+/* ---------- loading -> welcome ---------- */
+$("lf").innerHTML=flower();
+(()=>{const m=["Waking the butterflies","Polishing the stars","Sprinkling stardust","Almost ready..."];let p=0;const t=setInterval(()=>{p+=7+Math.random()*9;if(p>=100){p=100;clearInterval(t);setTimeout(()=>{$("loading").classList.add("off");$("welcome").hidden=false;buildName()},400)}
+ $("bar").style.width=p+"%";$("lmsg").textContent=m[Math.min(3,p/26|0)]},280)})();
+function buildName(){$("name").innerHTML=[..."Pearl"].map((c,i)=>`<span style="animation-delay:${i*.15}s,${1.5+i*.2}s">${c}</span>`).join("")}
+
+/* secrets */
+function secret(k,e){if(secrets.has(k))return;secrets.add(k);addScore(25);if(e)burst(...at(e),["✨","💫","💜"],12);toast(`Secret found! ✨ +25 (${secrets.size}/3)`);$("scr").textContent=secrets.size;if(secrets.size===3){addScore(50);badge("sec")}}
+$("s1").onclick=e=>secret("s1",e);$("moon").onclick=e=>secret("moon",e);$("sb").onclick=e=>{secret("sb",e);$("sb").hidden=true;setTimeout(()=>{if(!$("garden").hidden)$("sb").hidden=false},4000)};
+
+$("start").onclick=()=>{startMusic();$("hud").hidden=false;hud();startLevel(0)};
+
+/* ---------- level engine ---------- */
+const LV=[["Find the Hidden Purple Flowers 🌸",L1],["Solve the Love Puzzle 🧩",L2],["Catch the Magical Hearts 💜",L3],["Unlock the Secret Treasure Chest 🔮",L4],["Discover the Secret Message 💌",L5]];
+function startLevel(i){cur=i;clearTimers();show("play");$("lvlname").textContent=`Level ${i+1} · ${LV[i][0]}`;
+ $("track").innerHTML=LV.map((_,j)=>`<i class="${j<i?"on":j===i?"now":""}"></i>`).join("");$("stage").innerHTML="";LV[i][1]()}
+function finish(i,perf,skipped){clearTimers();const gain=skipped?0:40+perf*20;addScore(gain);stars+=perf;hud();if(!skipped)badge("l"+i);
+ $("clT").textContent=skipped?"Level skipped":`Level ${i+1} Complete! 🎉`;$("clS").innerHTML=skipped?"":[1,2,3].map(n=>`<span style="animation-delay:${n*.3}s">${n<=perf?"⭐":"☆"}</span>`).join("");
+ $("clP").textContent=skipped?"No worries, the garden is patient. On to the next one!":`+${gain} points. ${["","Lovely start!","Wonderful!","Perfect, you're a natural!"][perf]}`;
+ $("clN").textContent=i<4?"Next level ➜":"Enter the Secret Garden 🌺";$("clN").onclick=()=>i<4?startLevel(i+1):enterGarden();show("clear")}
+$("skip").onclick=()=>finish(cur,0,true);
+
+/* L1: hidden flowers */
+function L1(){const st=$("stage");st.innerHTML=`<p class="hint">Tiny glints are hiding behind the bushes. Tap them to wake the flowers.</p><div class="scene" id="scene"></div><p class="count" id="cnt" aria-live="polite">0 / 7 found</p><button class="btn ghost small" id="hint" type="button">Show a hint ✨ (-5)</button>`;
+ const pts=[[12,30],[40,14],[72,22],[88,50],[22,68],[56,74],[80,86]],sc=$("scene");let found=0,hints=0;
+ pts.forEach(([x,y],i)=>{const b=document.createElement("div");b.className="bush";b.style.cssText=`left:calc(${x}% - 28px);top:calc(${y}% - 10px)`;sc.appendChild(b);
+  const f=document.createElement("button");f.type="button";f.className="hf";f.setAttribute("aria-label","Hidden flower "+(i+1));f.style.cssText=`left:${x}%;top:${y}%`;f.innerHTML=rf(i);
+  f.onclick=e=>{if(f.classList.contains("found"))return;f.classList.add("found");found++;addScore(20);sfx(PEN[i%7]);burst(...at(e),["🌸","✨","💜"],10);$("cnt").textContent=found+" / 7 found";badge("first");
+   if(found===7)setTimeout(()=>finish(0,hints===0?3:hints===1?2:1),1000)};sc.appendChild(f)});
+ for(let i=0;i<5;i++){const b=document.createElement("div");b.className="bush";b.style.cssText=`left:${Math.random()*85}%;top:${Math.random()*80}%`;sc.appendChild(b)}
+ $("hint").onclick=()=>{hints++;addScore(-5);document.querySelectorAll(".hf:not(.found)").forEach(f=>{f.classList.add("ping");setTimeout(()=>f.classList.remove("ping"),2000)})}}
+
+/* L2: sliding love puzzle */
+function L2(){$("stage").innerHTML=`<p class="hint">Slide the tiles into order, 1 to 8. The empty space goes last. 💜</p><div class="puz" id="puz"></div><p class="count" id="mv">0 moves</p>`;
+ const adj=i=>[i-3,i+3,i%3?i-1:-1,i%3<2?i+1:-1].filter(j=>j>=0&&j<9),ok=()=>t.every((v,i)=>v===(i+1)%9);let t,moves=0,z;
+ do{t=[1,2,3,4,5,6,7,8,0];z=8;for(let k=0;k<80;k++){const n=adj(z),j=n[Math.random()*n.length|0];[t[z],t[j]]=[t[j],t[z]];z=j}}while(ok());
+ const draw=()=>{$("puz").innerHTML=t.map((v,i)=>`<button type="button" class="tile ${v?"":"e"}" data-i="${i}" aria-label="${v?"Tile "+v:"Empty space"}">${v||""}</button>`).join("");
+  document.querySelectorAll(".tile").forEach(b=>b.onclick=()=>{const i=+b.dataset.i,e=t.indexOf(0);if(!adj(e).includes(i))return;[t[e],t[i]]=[t[i],t[e]];moves++;sfx(440+t[e]*40,.08);draw();$("mv").textContent=moves+" moves";
+   if(ok()){$("puz").classList.add("won");addScore(30);burst(innerWidth/2,innerHeight/2,["💜","✨"],16);setTimeout(()=>finish(1,moves<70?3:moves<130?2:1),1100)}})};draw()}
+
+/* L3: catch hearts */
+function L3(){$("stage").innerHTML=`<p class="hint">Catch <b>14</b> magical hearts in 25 seconds. Golden stars count triple!</p><div class="arena" id="ar"><div class="ov" id="ov"><span id="ovt">Ready, Pearl?</span><button class="btn small" id="go3" type="button">Begin ✨</button></div></div><div class="row"><span id="t3">⏱ 25</span><span id="c3" aria-live="polite">💜 0 / 14</span></div>`;
+ $("go3").onclick=()=>{$("ov").hidden=true;let caught=0,time=25;$("c3").textContent="💜 0 / 14";$("t3").textContent="⏱ 25";
+  const sp=tick(()=>{const g=Math.random()<.14,h=document.createElement("button");h.type="button";h.className="fh";h.textContent=g?"🌟":"💜";h.setAttribute("aria-label",g?"Golden star":"Magic heart");
+   h.style.cssText=`left:${4+Math.random()*82}%;animation-duration:${2.8+Math.random()*1.6}s`;h.onanimationend=()=>h.remove();
+   h.onpointerdown=e=>{e.stopPropagation();caught+=g?3:1;addScore(g?30:10);sfx(g?1318:880,.1);burst(...at(e),[g?"🌟":"💜","✨"],6);h.remove();$("c3").textContent=`💜 ${caught} / 14`};$("ar").appendChild(h)},520);
+  const tm=tick(()=>{time--;$("t3").textContent="⏱ "+time;if(time<=0){clearInterval(sp);clearInterval(tm);document.querySelectorAll(".fh").forEach(h=>h.remove());
+   if(caught>=14){burst(innerWidth/2,innerHeight/2,["💜","⭐"],16);finish(2,caught>=24?3:caught>=19?2:1)}
+   else{$("ov").hidden=false;$("ovt").textContent=`You caught ${caught}. So close! Try again?`;$("go3").textContent="Try again 💜"}}},1000)}}
+
+/* L4: gem memory chest */
+function L4(){$("stage").innerHTML=`<div class="chest" id="chest" aria-hidden="true">🔮</div><p class="hint" id="s4">Watch the gems glow, then repeat the pattern to open the chest.</p><div class="gems" id="gems"></div><p class="count" id="rd">Round 1 / 3</p><button class="btn small" id="go4" type="button">Show me the pattern ✨</button>`;
+ const G=[["#a78bfa",392,"Violet gem"],["#f472b6",494,"Pink gem"],["#60a5fa",587,"Blue gem"],["#fbbf24",698,"Golden gem"]];let round=0,seq=[],pos=0,lock=true,mist=0;
+ const el=G.map(([c,f,n],i)=>{const b=document.createElement("button");b.type="button";b.className="gem";b.style.setProperty("--c",c);b.setAttribute("aria-label",n);
+  b.onclick=()=>{if(lock)return;light(i);if(i!==seq[pos]){mist++;lock=true;$("s4").textContent="Oops! Listen once more...";setTimeout(play,1000);return}
+   pos++;if(pos===seq.length){lock=true;round++;addScore(25);if(round===3){$("chest").textContent="🎁";$("s4").textContent="The chest opens! ✨";burst(innerWidth/2,innerHeight/2,["💎","✨","💜"],18);setTimeout(()=>finish(3,mist===0?3:mist<3?2:1),1400)}else{$("rd").textContent=`Round ${round+1} / 3`;$("s4").textContent="Beautiful! Next pattern...";setTimeout(next,1000)}}};$("gems").appendChild(b);return b});
+ const light=i=>{el[i].classList.add("lit");sfx(G[i][1],.14);setTimeout(()=>el[i].classList.remove("lit"),420)};
+ const play=()=>{lock=true;pos=0;seq.forEach((g,k)=>setTimeout(()=>light(g),500+k*700));setTimeout(()=>{lock=false;$("s4").textContent="Your turn! Repeat the pattern."},500+seq.length*700)};
+ const next=()=>{seq=[...Array(3+round)].map(()=>Math.random()*4|0);play()};
+ $("go4").onclick=()=>{$("go4").hidden=true;next()}}
+
+/* L5: scratch the message */
+function L5(){$("stage").innerHTML=`<p class="hint">Scratch the shimmering seal with your finger or mouse.</p><div class="scratch" id="sc"><span>Pearl, you are magic. The kind that makes people believe in gardens at midnight. 💜</span><canvas id="cv" aria-label="Scratch area"></canvas></div><p class="count" id="pc" aria-live="polite">0% revealed</p><button class="btn ghost small" id="rv" type="button">Reveal it for me</button>`;
+ const sc=$("sc"),cv=$("cv"),w=cv.width=sc.clientWidth,h=cv.height=sc.clientHeight,x=cv.getContext("2d");let down=false,n=0,done=false;
+ const g=x.createLinearGradient(0,0,w,h);g.addColorStop(0,"#8b5cf6");g.addColorStop(.5,"#e879f9");g.addColorStop(1,"#6d28d9");x.fillStyle=g;x.fillRect(0,0,w,h);
+ x.font="700 22px Quicksand,sans-serif";x.fillStyle="rgba(255,255,255,.85)";x.textAlign="center";x.fillText("✨ Scratch here ✨",w/2,h/2+8);x.globalCompositeOperation="destination-out";
+ const win=()=>{if(done)return;done=true;cv.classList.add("gone");$("pc").textContent="100% revealed ✨";addScore(60);burst(innerWidth/2,innerHeight/2,["💌","💜","✨"],16);setTimeout(()=>finish(4,3),2300)};
+ const sc2=e=>{if(!down||done)return;const r=cv.getBoundingClientRect();x.beginPath();x.arc(e.clientX-r.left,e.clientY-r.top,24,0,6.29);x.fill();
+  if(++n%6===0){const d=x.getImageData(0,0,w,h).data;let c=0,t=0;for(let i=3;i<d.length;i+=64){t++;if(d[i]<20)c++}const p=Math.round(c/t*100);$("pc").textContent=p+"% revealed";if(p>=55)win()}};
+ cv.onpointerdown=e=>{down=true;cv.setPointerCapture(e.pointerId);sc2(e)};cv.onpointermove=sc2;cv.onpointerup=()=>down=false;$("rv").onclick=win}
+
+/* ---------- secret garden ---------- */
+function enterGarden(){clearTimers();show("garden");const gd=$("gd");gd.querySelectorAll(".gf").forEach(n=>n.remove());
+ for(let i=0;i<14;i++){const b=document.createElement("button"),s=36+Math.random()*34;b.type="button";b.className="gf";b.setAttribute("aria-label","Glowing flower");
+  b.style.cssText=`left:${6+i*6.8}%;top:${35+Math.random()*50}%;width:${s}px;animation-delay:${-Math.random()*4}s`;b.innerHTML=rf(i);
+  b.onclick=e=>{sfx(PEN[Math.random()*7|0],.1);burst(...at(e),["🌸","✨","💜","🦋"],8)};gd.appendChild(b)}
+ $("scr").textContent=secrets.size;renderBadges("badges");burst(innerWidth/2,innerHeight/3,["🌸","💜","✨","🦋"],24)}
+$("toLetter").onclick=()=>{$("envBox").hidden=false;$("paperBox").hidden=true;$("env").classList.remove("open");show("letter")};
+
+/* ---------- letter ---------- */
+$("env").onclick=()=>{$("env").classList.add("open");sfx(660);setTimeout(()=>{$("envBox").hidden=true;$("paperBox").hidden=false;$("toFinal").hidden=true;
+ $("paper").innerHTML=`<div class="to">Dear Pearl Tampoy,</div>`+LETTER.map((t,i)=>`<p style="animation-delay:${.4+i*1.2}s">${t}</p>`).join("")+`<p class="sg" style="animation-delay:${.4+LETTER.length*1.2}s">With all my heart,<br>${FROM} 💜</p>`;
+ setTimeout(()=>$("toFinal").hidden=false,(LETTER.length+1)*1200+800)},1100)};
+
+/* ---------- final surprise ---------- */
+$("toFinal").onclick=()=>{$("fa").hidden=false;$("fb").hidden=true;show("final")};
+$("reveal").onclick=()=>{$("fa").hidden=true;$("fb").hidden=false;burst(innerWidth/2,innerHeight/2,["💜","🌸","✨","🪻"],24);
+ $("fb").innerHTML=`<div style="position:relative"><span class="orbit" style="left:6%;top:0">💜</span><span class="orbit" style="right:6%;top:20px;animation-delay:-1s">🪻</span><span class="orbit" style="left:14%;top:90px;animation-delay:-2s">✨</span><span class="orbit" style="right:12%;top:100px;animation-delay:-.5s">💜</span><div class="fbig" id="fbig" role="img" aria-label="A glowing flower">${flower("#fbcfe8","#c026d3")}</div></div>
+ <p class="sub">Pearl, from the moment I imagined this garden, it was always going to be yours. You make the world feel softer and more magical, and I'd truly love to share a real adventure with you.</p>
+ <h2 class="q" id="qt" tabindex="-1" style="font-family:var(--serif)">Would you like to go on a date with me sometime?</h2><p class="sub">Any honest answer is a good answer. 💜</p>
+ <form id="form" novalidate><fieldset style="border:0;padding:0"><legend style="position:absolute;left:-9999px">Your answer</legend><div class="opts">
+ <label class="opt"><input type="radio" name="answer" value="Yes 💜"><span>Yes 💜</span></label><label class="opt"><input type="radio" name="answer" value="Maybe 😊"><span>Maybe 😊</span></label><label class="opt"><input type="radio" name="answer" value="No, thank you"><span>No, thank you</span></label></div></fieldset>
+ <label class="lab" for="msg">Want to add a message? (optional)</label><textarea id="msg" placeholder="Anything you'd like to say..."></textarea><br><br><button class="btn" id="send" type="submit">Send my answer</button><p class="status" id="stt" role="status" hidden></p></form>`;
+ $("qt").focus({preventScroll:true});
+ $("fbig").onclick=e=>{burst(...at(e),["💜","🌸"],10);sfx(1046)};
+ $("form").onsubmit=async e=>{e.preventDefault();const a=new FormData(e.target).get("answer"),s=$("stt"),b=$("send");s.hidden=false;
+  if(!a){s.textContent="Choose an answer first, then send.";return}
+  b.disabled=true;b.textContent="Sending...";s.textContent="Sending...";
+  try{const r=await fetch(ENDPOINT,{method:"POST",headers:{"Accept":"application/json","Content-Type":"application/json"},body:JSON.stringify({game:"Pearl's Magical World",answer:a,message:$("msg").value.trim()||"(no message)",score,badges:[...badges].join(", ")})});
+   if(!r.ok)throw 0;badge("end");const R={"Yes 💜":"Your answer reached me, and I'm smiling. Thank you for trusting me with it.","Maybe 😊":"Your answer reached me. Take all the time you need, there's no rush at all.","No, thank you":"Your answer reached me. Thank you for being honest, I truly appreciate it, and I'm glad you played."};
+   $("doneP").textContent=R[a];$("fscore").textContent=score;$("dflower").innerHTML=flower("#fbcfe8","#c026d3");renderBadges("badges2");show("done","doneT");burst(innerWidth/2,innerHeight/3,["💜","🌸","✨"],20)}
+  catch(err){s.textContent="That didn't go through, so nothing was sent. Please check your connection and try again.";b.disabled=false;b.textContent="Send my answer"}}};
+
+/* ---------- restart ---------- */
+function restart(){clearTimers();score=0;stars=0;badges.clear();secrets.clear();hud();show("welcome");buildName()}
+$("rst").onclick=restart;$("again").onclick=restart;
+</script>
+</body>
+</html>
